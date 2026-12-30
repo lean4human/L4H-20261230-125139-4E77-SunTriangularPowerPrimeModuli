@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b3cb25d9f53149ba7fd611ff6435b31a3743745ed5776b9e65e53b44bf35db57",
-      "source": {
-        "revision": "31a02704ff7504e6f183fbf7e0fd06824380e6dc",
-        "path": "README.md",
-        "sha256": "0debc3adba5ed06322dbb59a5cda78ec61c6d39d47c046bf84720018feb27cff",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Zhi-Wei Sun, OEIS A392732, revision thirty five, lines six and eight, part two on prime values above the stated threshold.",
-        "prior_credit": "Zhi-Wei Sun specified the bound in revisions twelve and thirteen of OEIS A392732. Part two on MathOverflow states it as an upper bound on the largest exceptional index."
-      },
       "reading": {
         "en": {
           "statement": "Fix an integer $c$ with $|c|>1$. For $k=1,2,\\ldots$ put $u_k=c^{k(k-1)/2}$. For each positive integer $n$, let $D(c,n)$ be the least positive integer $m$ such that $u_1,\\ldots,u_n$ are pairwise incongruent modulo $m$.\n\nSuppose neither $c$ nor $-c$ is congruent to $3$ modulo $8$. Is $D(c,n)$ prime for every such $c$ and every integer $n>|c|+1$?",
@@ -35,7 +23,43 @@
           "title": "三角数幂的最小区分模数何时为素数",
           "value": "这里要判断所有可行模数中的最小值是否为素数，长度须严格超过随底数变化的界限。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The lower endpoint is excluded. Both signs are tested modulo eight. The absolute value is taken before comparing the base to the positive length.",
+        "correspondence": {
+          "conclusion": "The least positive separating modulus exists and is prime.",
+          "correspondence": "The product of consecutive indices is even, so natural division by two gives the triangular exponent exactly. The first term uses exponent zero. Congruence is over integers. A least element must separate the prefix and be no greater than any other positive separator. At each length there is at most one minimum.",
+          "definitions": "Take any signed integer base of absolute value greater than one. Test all positive moduli and all increasing pairs of indices.",
+          "hypotheses": "Neither sign of the integer base is congruent to three modulo eight. The length exceeds its absolute value plus one.",
+          "reviewer": "site-review-MgoWMlKAICkVx8IPc6r86MhRcMY4zm3l1XNksudMJsc",
+          "scope": "The lower endpoint is excluded. Both signs are tested modulo eight. The absolute value is taken before comparing the base to the positive length.",
+          "source_statement": "Fix an integer $c$ with $|c|>1$. For $k=1,2,\\ldots$ put $u_k=c^{k(k-1)/2}$. For each positive integer $n$, let $D(c,n)$ be the least positive integer $m$ such that $u_1,\\ldots,u_n$ are pairwise incongruent modulo $m$.\n\nSuppose neither $c$ nor $-c$ is congruent to $3$ modulo $8$. Is $D(c,n)$ prime for every such $c$ and every integer $n>|c|+1$?"
+        },
+        "dependencies": "Integer powers, integer congruence, least elements of subsets of natural numbers, primality and real limits.",
+        "domains": "Take any signed integer base of absolute value greater than one. Test all positive moduli and all increasing pairs of indices.",
+        "evidence": {
+          "audit_sha256": "04aec885ee2d4b4d59aad8ed640cfc8428244efa0466a0852dad6db1e1ce48c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d228966cef03d32e5fa8aa4c65a729da4f734d54f7aca125e7bbed7eef60009"
+        },
+        "nonvacuity": "Base two is admissible. Its first four terms are one, two, eight and sixty four. They have distinct residues modulo five.",
+        "preparer": "site-publication-31a02704ff7504e6f183fbf7e0fd06824380e6dc",
+        "reviewer": "site-review-MgoWMlKAICkVx8IPc6r86MhRcMY4zm3l1XNksudMJsc",
+        "source_sha256": "0debc3adba5ed06322dbb59a5cda78ec61c6d39d47c046bf84720018feb27cff",
+        "target_digest": "b3cb25d9f53149ba7fd611ff6435b31a3743745ed5776b9e65e53b44bf35db57"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Zhi-Wei Sun, OEIS A392732, revision thirty five, lines six and eight, part two on prime values above the stated threshold.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun specified the bound in revisions twelve and thirteen of OEIS A392732. Part two on MathOverflow states it as an upper bound on the largest exceptional index.",
+        "revision": "31a02704ff7504e6f183fbf7e0fd06824380e6dc",
+        "sha256": "0debc3adba5ed06322dbb59a5cda78ec61c6d39d47c046bf84720018feb27cff"
+      },
+      "state": "ready",
+      "target_digest": "b3cb25d9f53149ba7fd611ff6435b31a3743745ed5776b9e65e53b44bf35db57"
     }
   }
 }
