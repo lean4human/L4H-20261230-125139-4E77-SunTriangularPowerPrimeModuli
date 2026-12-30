@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-125139-4E77-SunTriangularPowerPrimeModuli",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b3cb25d9f53149ba7fd611ff6435b31a3743745ed5776b9e65e53b44bf35db57",
+      "source": {
+        "revision": "31a02704ff7504e6f183fbf7e0fd06824380e6dc",
+        "path": "README.md",
+        "sha256": "0debc3adba5ed06322dbb59a5cda78ec61c6d39d47c046bf84720018feb27cff",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Zhi-Wei Sun, OEIS A392732, revision thirty five, lines six and eight, part two on prime values above the stated threshold.",
+        "prior_credit": "Zhi-Wei Sun specified the bound in revisions twelve and thirteen of OEIS A392732. Part two on MathOverflow states it as an upper bound on the largest exceptional index."
+      },
+      "reading": {
+        "en": {
+          "statement": "Fix an integer $c$ with $|c|>1$. For $k=1,2,\\ldots$ put $u_k=c^{k(k-1)/2}$. For each positive integer $n$, let $D(c,n)$ be the least positive integer $m$ such that $u_1,\\ldots,u_n$ are pairwise incongruent modulo $m$.\n\nSuppose neither $c$ nor $-c$ is congruent to $3$ modulo $8$. Is $D(c,n)$ prime for every such $c$ and every integer $n>|c|+1$?",
+          "title": "Is the least modulus separating powers with triangular exponents prime beyond Sun’s threshold?",
+          "value": "This tests primality of the minimum over all moduli, with a strict threshold depending on the base."
+        },
+        "zh": {
+          "statement": "固定整数 $c$，满足 $|c|>1$。对 $k=1,2,\\ldots$，令 $u_k=c^{k(k-1)/2}$。对每个正整数 $n$，记 $D(c,n)$ 为使 $u_1,\\ldots,u_n$ 模 $m$ 两两不同余的最小正整数 $m$。\n\n再设 $c$ 和 $-c$ 都不与 $3$ 模 $8$ 同余。是否对每个这样的 $c$ 和每个满足 $n>|c|+1$ 的整数 $n$，$D(c,n)$ 都是素数？",
+          "title": "三角数幂的最小区分模数何时为素数",
+          "value": "这里要判断所有可行模数中的最小值是否为素数，长度须严格超过随底数变化的界限。"
+        }
+      }
+    }
+  }
 }
