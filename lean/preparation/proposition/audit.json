@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single-term prefix satisfies all pair conditions but still has minimum one because zero is excluded.",
+      "clause": "positive",
+      "conclusion": "The least-value predicate ranges only over positive separating moduli, just as in line six.",
+      "definitions": "The positive condition is the first conjunct of the independently read separation predicate.",
+      "dependencies": "The positivity conjunct is internal to the source representation and needs no additional assumption.",
+      "hypotheses": "A candidate modulus zero is excluded before any pairwise congruence condition matters.",
+      "nonvacuity": "At length three and base negative two, four is a positive valid separating modulus.",
+      "quantifiers": "Every candidate modulus is a natural number, and admissibility explicitly demands strict positivity.",
+      "scope_and_credit": "The positive modulus requirement is Sun's shared definition in line six of the assigned edition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one there are no pairs. At length two, only indices one and two are compared.",
+      "clause": "pairs",
+      "conclusion": "The universal condition tests every pair required by the source rather than merely neighbors.",
+      "definitions": "Increasing index pairs enumerate each distinct unordered pair in the inclusive source prefix exactly once.",
+      "dependencies": "The reversal of indices does not alter the equality of residues, so the ordering loses no tested pair.",
+      "hypotheses": "The ordered bounds imply both indices lie between one and the length, without a separate upper bound on the first.",
+      "nonvacuity": "For base two and length two the values one and two give a concrete nonempty pair comparison.",
+      "quantifiers": "Both indices are natural. The first is at least one, the second is strictly larger and at most the length.",
+      "scope_and_credit": "Sun's line six prescribes the prefix starting at one, not a list beginning at index zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At base two and modulus four, powers eight and sixty-four collide, which excludes four at length four.",
+      "clause": "residues",
+      "conclusion": "Negating congruence enforces the requested pairwise different residues.",
+      "definitions": "Integer modular congruence compares the two signed powers after coercing the positive natural modulus to an integer.",
+      "dependencies": "The elaborated integer congruence is the Mathlib relation whose equality of residue classes is the required test.",
+      "hypotheses": "The exact base may be negative. There is no condition that it be relatively prime to the modulus.",
+      "nonvacuity": "At the same length, modulus five yields distinct residues one, two, three and four.",
+      "quantifiers": "Each positive candidate modulus is checked at every increasing pair of prefix indices.",
+      "scope_and_credit": "The modulo comparison follows the undoubled family in line six, without the supplement's factor of two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length four and base two, cardinality excludes moduli one through three and the collision excludes four.",
+      "clause": "minimum",
+      "conclusion": "Membership supplies an attainable modulus, and the ordering excludes all smaller candidates.",
+      "definitions": "The least-set predicate includes membership of the witness and comparison against all members.",
+      "dependencies": "Non-emptiness follows from the finite prefix and growth, rather than an independent assumption in the Lean target.",
+      "hypotheses": "The modulus positivity and pair separation conditions both appear in the set being minimized.",
+      "nonvacuity": "The integer power magnitudes grow strictly for an allowed base, so a modulus above all absolute differences gives a member.",
+      "quantifiers": "For a fixed base and prefix length, the witness must be least among every positive separating natural modulus.",
+      "scope_and_credit": "This is the least positive modulus defined by Sun in line six, not an arbitrary separating value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first three exponents are zero, one and three. At base negative two the values are one, negative two and negative eight.",
+      "clause": "terms",
+      "conclusion": "The term produced is the undoubled base power in the original sequence.",
+      "definitions": "The exponent multiplies the index by its predecessor and halves the even natural product.",
+      "dependencies": "Natural subtraction of one is exact on the positive prefix indices, and division by two is exact because the product is even.",
+      "hypotheses": "The base is an integer of absolute value above one; no positivity restriction is added to the powers.",
+      "nonvacuity": "The signed example separates at four, while multiplication by two changes its minimum to five.",
+      "quantifiers": "Each natural index is evaluated separately in the signed integer base chosen by the outer quantifier.",
+      "scope_and_credit": "The supplement mentioned in line eleven is a separate sequence and contributes no factor to the line six definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both two and negative two are included, whereas one and negative one fail the inequality.",
+      "clause": "signed",
+      "conclusion": "The target retains the requested statement for each signed base meeting the stated bound.",
+      "definitions": "Integer absolute value states the same domain restriction as the source's verbal allowed base.",
+      "dependencies": "Strict growth of absolute powers explains distinctness even when the signs alternate.",
+      "hypotheses": "The strict bound excludes zero, one and negative one. Larger negative bases remain in scope.",
+      "nonvacuity": "For negative two, exact enumeration at length three yields four, so the negative part of the domain is meaningful.",
+      "quantifiers": "The base quantifier ranges over integers and keeps both signs whenever the absolute value exceeds one.",
+      "scope_and_credit": "Sun's line six expressly begins with any integer whose absolute value is greater than one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both three and negative three are excluded; negative four is not excluded.",
+      "clause": "classes",
+      "conclusion": "The prime claim applies only under both exclusions, exactly as in part two.",
+      "definitions": "The two negated integer congruences say the base and its negative each differ from three modulo eight.",
+      "dependencies": "Integer congruence for the negative base needs no truncation interpretation or positive-base convention.",
+      "hypotheses": "Equivalently, the base is in neither of the two exceptional classes three and negative three.",
+      "nonvacuity": "Base two and negative four satisfy both conditions and yield actual qualifying test lengths.",
+      "quantifiers": "For each allowed base, both signed congruence exclusions are premises before all qualifying lengths are tested.",
+      "scope_and_credit": "The exclusions use both signs as written by Sun on line eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For base negative four length five is outside and has composite minimum fourteen; length six is inside and has prime minimum nineteen.",
+      "clause": "range",
+      "conclusion": "The Lean implication asserts primality for every length above the stated bound.",
+      "definitions": "The natural absolute value of the signed base gives the source magnitude as a natural number.",
+      "dependencies": "The allowed lengths are positive automatically, and the natural domain represents all qualifying integer lengths.",
+      "hypotheses": "The threshold is magnitude plus one, with the strict comparison in the correct direction.",
+      "nonvacuity": "There are qualifying lengths for every allowed base, including one more than the displayed threshold.",
+      "quantifiers": "For each fixed base satisfying the exclusions, every natural length strictly exceeding its threshold is tested.",
+      "scope_and_credit": "Sun's revision thirteen corrects the base symbol in the same strict bound retained by line eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At base negative four and length six the independently computed minimum is nineteen and is prime.",
+      "clause": "primality",
+      "conclusion": "The primality applies to the unique minimum, not to an arbitrary good prime modulus.",
+      "definitions": "The existential witness has both the least-set condition and the Mathlib natural-prime predicate.",
+      "dependencies": "The least-element characterization makes the existential form equivalent to stating that the value of D is prime.",
+      "hypotheses": "The positive separating set is nonempty for each admissible signed base and finite prefix.",
+      "nonvacuity": "At length five the minimum fourteen shows why a stronger unguarded primality statement is different.",
+      "quantifiers": "Every length that passes the guard must have a least separating modulus whose natural value is prime.",
+      "scope_and_credit": "This is exactly part two of Sun's conjecture under the signed and strict-threshold hypotheses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d228966cef03d32e5fa8aa4c65a729da4f734d54f7aca125e7bbed7eef60009",
+  "repository": "lean4human/L4H-20261230-125139-4E77-SunTriangularPowerPrimeModuli",
+  "reviewer_operation": "site-review-MgoWMlKAICkVx8IPc6r86MhRcMY4zm3l1XNksudMJsc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen definition, all signed-base and prefix restrictions, the least separating modulus and the complete conclusion against the source. The exact Lean target elaborated. The preserved negative-base controls and boundary values distinguish the strict threshold, the undoubled powers and the use of the minimum. Both public language statements match.",
+  "source_digest": "0debc3adba5ed06322dbb59a5cda78ec61c6d39d47c046bf84720018feb27cff",
+  "target_id": "proposition"
+}

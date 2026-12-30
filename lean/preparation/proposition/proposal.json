@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "positive integer m",
+      "id": "positive",
+      "lean_fragment": "0 < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k = 1..n",
+      "id": "pairs",
+      "lean_fragment": "∀ i j : ℕ, 1 ≤ i → i < j → j ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "pairwise incongruent modulo m",
+      "id": "residues",
+      "lean_fragment": "¬ sunPowerValue c i ≡ sunPowerValue c j [ZMOD (m : ℤ)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "least positive integer m",
+      "id": "minimum",
+      "lean_fragment": "IsLeast {d : ℕ | sunPowerMod c n d} m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c^(k*(k-1)/2)",
+      "id": "terms",
+      "lean_fragment": "c ^ (k * (k - 1) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any integer with |c| > 1",
+      "id": "signed",
+      "lean_fragment": "∀ c : ℤ, 1 < |c|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "neither c nor -c is congruent to 3 modulo 8",
+      "id": "classes",
+      "lean_fragment": "¬ (c ≡ 3 [ZMOD 8]) → ¬ (-c ≡ 3 [ZMOD 8])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n > |c| + 1",
+      "id": "range",
+      "lean_fragment": "c.natAbs + 1 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D(c,n) is prime",
+      "id": "primality",
+      "lean_fragment": "∃ m : ℕ, sunPowerLeast c n m ∧ m.Prime",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-31a02704ff7504e6f183fbf7e0fd06824380e6dc",
+  "reading": {
+    "en": {
+      "contribution": "This tests primality of the minimum over all moduli, with a strict threshold depending on the base.",
+      "credit": "Zhi-Wei Sun specified the bound in revisions twelve and thirteen of OEIS A392732. Part two on MathOverflow states it as an upper bound on the largest exceptional index.",
+      "motivation": "Can a composite modulus be the first to separate the powers above the stated bound?",
+      "statement": "Fix an integer $c$ with $|c|>1$. For $k=1,2,\\ldots$ put $u_k=c^{k(k-1)/2}$. For each positive integer $n$, let $D(c,n)$ be the least positive integer $m$ such that $u_1,\\ldots,u_n$ are pairwise incongruent modulo $m$.\n\nSuppose neither $c$ nor $-c$ is congruent to $3$ modulo $8$. Is $D(c,n)$ prime for every such $c$ and every integer $n>|c|+1$?",
+      "title": "Is the least modulus separating powers with triangular exponents prime beyond Sun’s threshold?"
+    },
+    "zh": {
+      "contribution": "这里要判断所有可行模数中的最小值是否为素数，长度须严格超过随底数变化的界限。",
+      "credit": "孙智伟在 OEIS A392732 第 12、13 版中写明并校正了界限。在 MathOverflow 第二问中，他用最大例外下标的上界来表达这一条件。",
+      "motivation": "超过给定长度后，第一个能区分这些幂的模数还可能是合数吗？",
+      "statement": "固定整数 $c$，满足 $|c|>1$。对 $k=1,2,\\ldots$，令 $u_k=c^{k(k-1)/2}$。对每个正整数 $n$，记 $D(c,n)$ 为使 $u_1,\\ldots,u_n$ 模 $m$ 两两不同余的最小正整数 $m$。\n\n再设 $c$ 和 $-c$ 都不与 $3$ 模 $8$ 同余。是否对每个这样的 $c$ 和每个满足 $n>|c|+1$ 的整数 $n$，$D(c,n)$ 都是素数？",
+      "title": "三角数幂的最小区分模数何时为素数"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-125139-4E77-SunTriangularPowerPrimeModuli",
+  "review_scope": {
+    "boundary_cases": "The lower endpoint is excluded. Both signs are tested modulo eight. The absolute value is taken before comparing the base to the positive length.",
+    "correspondence": {
+      "conclusion": "The least positive separating modulus exists and is prime.",
+      "correspondence": "The product of consecutive indices is even, so natural division by two gives the triangular exponent exactly. The first term uses exponent zero. Congruence is over integers. A least element must separate the prefix and be no greater than any other positive separator. At each length there is at most one minimum.",
+      "definitions": "Take any signed integer base of absolute value greater than one. Test all positive moduli and all increasing pairs of indices.",
+      "hypotheses": "Neither sign of the integer base is congruent to three modulo eight. The length exceeds its absolute value plus one.",
+      "reviewer": "site-review-MgoWMlKAICkVx8IPc6r86MhRcMY4zm3l1XNksudMJsc",
+      "scope": "The lower endpoint is excluded. Both signs are tested modulo eight. The absolute value is taken before comparing the base to the positive length.",
+      "source_statement": "Fix an integer $c$ with $|c|>1$. For $k=1,2,\\ldots$ put $u_k=c^{k(k-1)/2}$. For each positive integer $n$, let $D(c,n)$ be the least positive integer $m$ such that $u_1,\\ldots,u_n$ are pairwise incongruent modulo $m$.\n\nSuppose neither $c$ nor $-c$ is congruent to $3$ modulo $8$. Is $D(c,n)$ prime for every such $c$ and every integer $n>|c|+1$?"
+    },
+    "dependencies": "Integer powers, integer congruence, least elements of subsets of natural numbers, primality and real limits.",
+    "domains": "Take any signed integer base of absolute value greater than one. Test all positive moduli and all increasing pairs of indices.",
+    "nonvacuity": "Base two is admissible. Its first four terms are one, two, eight and sixty four. They have distinct residues modulo five.",
+    "preparer": "site-publication-31a02704ff7504e6f183fbf7e0fd06824380e6dc",
+    "reviewer": "site-review-MgoWMlKAICkVx8IPc6r86MhRcMY4zm3l1XNksudMJsc",
+    "source_sha256": "0debc3adba5ed06322dbb59a5cda78ec61c6d39d47c046bf84720018feb27cff",
+    "target_digest": "b3cb25d9f53149ba7fd611ff6435b31a3743745ed5776b9e65e53b44bf35db57"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Zhi-Wei Sun, OEIS A392732, revision thirty five, lines six and eight, part two on prime values above the stated threshold.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun specified the bound in revisions twelve and thirteen of OEIS A392732. Part two on MathOverflow states it as an upper bound on the largest exceptional index.",
+    "revision": "31a02704ff7504e6f183fbf7e0fd06824380e6dc",
+    "sha256": "0debc3adba5ed06322dbb59a5cda78ec61c6d39d47c046bf84720018feb27cff"
+  },
+  "source_digest": "0debc3adba5ed06322dbb59a5cda78ec61c6d39d47c046bf84720018feb27cff",
+  "sources": {
+    "README.md": {
+      "sha256": "0debc3adba5ed06322dbb59a5cda78ec61c6d39d47c046bf84720018feb27cff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Data.Int.ModEq\nimport Mathlib.Order.Bounds.Defs\nimport Mathlib.Topology.Instances.Real.Lemmas\n\ndef sunPowerValue (c : ℤ) (k : ℕ) : ℤ :=\n  c ^ (k * (k - 1) / 2)\n\ndef sunPowerMod (c : ℤ) (n m : ℕ) : Prop :=\n  0 < m ∧ ∀ i j : ℕ, 1 ≤ i → i < j → j ≤ n →\n    ¬ sunPowerValue c i ≡ sunPowerValue c j [ZMOD (m : ℤ)]\n\ndef sunPowerLeast (c : ℤ) (n m : ℕ) : Prop :=\n  IsLeast {d : ℕ | sunPowerMod c n d} m\n\ndef wishpool_target_prop : Prop :=\n  ∀ c : ℤ, 1 < |c| → ¬ (c ≡ 3 [ZMOD 8]) → ¬ (-c ≡ 3 [ZMOD 8]) →\n    ∀ n : ℕ, c.natAbs + 1 < n →\n      ∃ m : ℕ, sunPowerLeast c n m ∧ m.Prime\n",
+    "state": "preparing",
+    "target_digest": "b3cb25d9f53149ba7fd611ff6435b31a3743745ed5776b9e65e53b44bf35db57"
+  },
+  "target_id": "proposition"
+}
